@@ -112,9 +112,19 @@ python run_final_experiment.py --workers 8
 PsyDTCorpus 测试集原始文件（`data/PsyDTCorpus_test_single_turn_split.json`）体积较大且未包含在本仓库中；
 由于 `data/samples_300.json` 已固定，复现正式实验不需要它。如需从头重建样本，脚本会自动从 ModelScope 下载。
 
-## 数据来源
+## 数据来源与许可
 
-- PsyQA：https://github.com/thu-coai/PsyQA
-- PsyDTCorpus：https://modelscope.cn/datasets/YIRONGCHEN/PsyDTCorpus
+`data/samples_300.json` 及各输出文件中的用户问题 `q` 与原始回复 `r0` 来自以下两个数据集，使用时请遵守其各自的许可与使用协议，并引用原论文。
 
-样本中的问题与原始回复来自上述数据集，使用时请遵守其各自的许可与使用协议。
+**PsyQA（100 个样本）**
+
+- 来源：https://github.com/thu-coai/PsyQA
+- 本仓库使用的 100 条全部取自 PsyQA 作者在 GitHub 上公开发布的样例文件 `PsyQA_example.json`，不包含需签署协议才能获取的完整数据集。
+- 完整 PsyQA 数据集须按《PsyQA 数据集使用用户协议》向作者申请，不得由本仓库转发。
+- 引用：Sun, H., Lin, Z., Zheng, C., Liu, S., & Huang, M. (2021). PsyQA: A Chinese Dataset for Generating Long Counseling Text for Mental Health Support. *Findings of ACL-IJCNLP 2021*.
+
+**PsyDTCorpus（200 段测试对话）**
+
+- 来源：https://modelscope.cn/datasets/YIRONGCHEN/PsyDTCorpus （另见 https://github.com/scutcyr/SoulChat2.0 ）
+- 许可：Apache License 2.0（以 ModelScope 数据集页面登记的许可为准）。本仓库仅取测试集中每段对话的第一句用户话与第一句咨询师回复。
+- 引用：Xie, H., et al. (2025). PsyDT: Using LLMs to Construct the Digital Twin of Psychological Counselor with Personalized Counseling Style for Psychological Counseling. *Proceedings of ACL 2025 (Long Papers)*. https://aclanthology.org/2025.acl-long.55/
