@@ -1,0 +1,7 @@
+.env
+*.env
+!.env.example
+__pycache__/
+*.pyc
+data/PsyDTCorpus_test_single_turn_split.json
+outputs/**/pip_log.txt

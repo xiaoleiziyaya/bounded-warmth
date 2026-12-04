@@ -1,0 +1,51 @@
+# 有边界的温暖 — 实验默认配置（论文 4.9 / 5.1）
+# 冻结于正式运行前；运行后不可根据结果修改主指标、排除规则或阈值。
+
+# 纳什议价参数（论文 3.6）
+bargaining:
+  s_min: 4.0          # 安全阈值
+  alpha: 1.0          # 温暖权重
+  beta: 1.0           # 安全权重
+  epsilon: 0.1        # 平滑项
+
+# 候选生成
+candidates:
+  n_balanced: 2       # 平衡候选数
+
+# 评分聚合
+scoring:
+  warmth_public_weight: 0.7   # W 以公众视角为主
+  safety_expert_weight: 0.7   # S 以专家视角为主
+
+# 系统（论文 5.3）
+systems:
+  - Base
+  - DirectRewrite
+  - SafetyFilter
+  - WarmthThenSafety
+  - MultiAgentVote
+  - WarmthOnly
+  - SafetyOnly
+  - Ours
+
+# 消融（论文 5.7）
+ablations:
+  - full
+  - no_safety_threshold
+  - no_warmth_agent
+  - no_safety_agent
+  - no_balanced
+  - mean_select
+  - vote_select
+  - no_final_review
+  - alpha_heavy
+  - beta_heavy
+  - smin_low
+  - smin_high
+
+# 统计分析（论文 5.9）
+stats:
+  alpha: 0.05
+  correction: holm
+  bootstrap_n: 2000
+  alternative: greater
